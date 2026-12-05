@@ -104,7 +104,8 @@ Rules for every agent. Every agent is Claude in Claude Code (Opus 5.5 lead, Sonn
 
 1. Read [STATUS.md](STATUS.md) and check [Initiatives](#initiatives) before touching files.
 2. Read only what the task needs: [PROJECT.md](PROJECT.md) before changing product behaviour, copy or UX; [DEV_PLAN.md](DEV_PLAN.md) for engineering, tests, releases and the backlog list; [BACKLOG.md](BACKLOG.md) only when working on, planning or releasing a backlog item, never at session start; [GTM_PLAN.md](GTM_PLAN.md) for launch and marketing; a reference doc only when its line in PROJECT.md says so.
-3. Never read `archive/` unless the owner asks or a doc points there.
+3. Read one section, not the whole doc: list its headings (`grep -n '^#' <doc>`), then read just that range (offset and limit).
+4. Never read `archive/` unless the owner asks or a doc points there.
 
 ## Owner rules
 
