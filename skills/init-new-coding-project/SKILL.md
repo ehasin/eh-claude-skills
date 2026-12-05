@@ -1,17 +1,18 @@
 ---
 name: init-new-coding-project
-description: Create the owner's seven standard workflow docs (CLAUDE, AGENTS, PROJECT, STATUS, DEV_PLAN, BACKLOG, GTM_PLAN) in the working folder, with the owner's environment and test policy, and set up its git repo with `main` and `dev` (an existing repo link, or a new private or public repo). Nothing else. Use when the user runs /init-new-coding-project [name].
+description: Create the owner's eight standard workflow docs (CLAUDE, AGENTS, PROJECT, STATUS, ARCHITECTURE, DEV_PLAN, BACKLOG, GTM_PLAN) in the working folder, with the owner's environment and test policy; set up its git repo with `main` and `dev` (an existing repo link, or a new private or public repo); and switch off, for this folder only, the connectors and personal skills the project doesn't need, so every session starts lean. Nothing else. Use when the user runs /init-new-coding-project [name].
 argument-hint: "[project name]"
 ---
 
 # Initialise a dev project
 
-`/init-new-coding-project [name]` does two things, and nothing else:
+`/init-new-coding-project [name]` does three things, and nothing else:
 
-1. Create the seven Markdown files in step 3 from their templates.
+1. Create the eight Markdown files in step 3 from their templates.
 2. Set up the git repo the owner chooses in step 1, with the branches `main` and `dev`.
+3. Keep every session lean: switch off, for this folder only, the connectors and personal skills the project doesn't need (step 5).
 
-The command is the owner's go for both; ask nothing beyond the step 1 questions. Do not read, summarise or comment on other files in the folder, fill in content, plan, suggest next steps, or list open questions.
+The command is the owner's go for all three; ask nothing beyond the step 1 questions. Do not read, summarise or comment on other files in the folder, fill in content, plan, suggest next steps, or list open questions.
 
 ## 1. Ask
 
@@ -29,6 +30,8 @@ First action, before writing anything: one AskUserQuestion call with the four qu
   - **Prod only** for a prototype or an app for a few known users;
   - **Dev + prod** for real users, accounts, payments or personal data.
 
+Then, only if this session has connectors from the owner's claude.ai account (MCP servers named `claude.ai <Name>`, such as `claude.ai Gmail`), a second AskUserQuestion call with one multi-select question: **Which connectors does this project need?** The first option is **None: browser and IDE only (Recommended)**. Then up to three options grouping the account's connectors by service (for example "Google: Gmail, Calendar, Drive, Docs", "HubSpot", "Claude Docs"), each naming the connectors it covers. Browser and IDE servers (Claude in Chrome, the IDE's own server) and servers from the project's `.mcp.json` always stay on and aren't asked about.
+
 ## 2. Name and date
 
 - **Name:** the argument; without one, the folder name. **Date:** today, `YYYY-MM-DD`.
@@ -45,7 +48,7 @@ Write each file below exactly as given. Replace only these placeholders:
   - prod only: `prod`;
   - Decide later: `the test site or \`localhost\``.
 
-In DEV_PLAN.md's hosting table, keep only the environment rows chosen: Prod always, Test with dev, Local with local; all three when the answer is Decide later. If there is no dev environment, the `dev` branch is still created; it is the work branch and isn't deployed anywhere. When an answer is Decide later, keep its STATUS.md row; otherwise delete that row.
+In ARCHITECTURE.md's hosting table, keep only the environment rows chosen: Prod always, Test with dev, Local with local; all three when the answer is Decide later. If there is no dev environment, the `dev` branch is still created; it is the work branch and isn't deployed anywhere. When an answer is Decide later, keep its STATUS.md row; otherwise delete that row.
 
 If a file with the same name already exists, leave it untouched and name it in the report.
 
@@ -103,7 +106,7 @@ Rules for every agent. Every agent is Claude in Claude Code (Opus 5.5 lead, Sonn
 ## Every session
 
 1. Read [STATUS.md](STATUS.md) and check [Initiatives](#initiatives) before touching files.
-2. Read only what the task needs: [PROJECT.md](PROJECT.md) before changing product behaviour, copy or UX; [DEV_PLAN.md](DEV_PLAN.md) for engineering, tests, releases and the backlog list; [BACKLOG.md](BACKLOG.md) only when working on, planning or releasing a backlog item, never at session start; [GTM_PLAN.md](GTM_PLAN.md) for launch and marketing; a reference doc only when its line in PROJECT.md says so.
+2. Read only what the task needs: [PROJECT.md](PROJECT.md) before changing product behaviour, copy or UX; [ARCHITECTURE.md](ARCHITECTURE.md) for stack, data, hosting, credentials' names and how to run the tests, when the code doesn't show it quickly; [DEV_PLAN.md](DEV_PLAN.md) for the test policy, releases and the backlog list; [BACKLOG.md](BACKLOG.md) only when working on, planning or releasing a backlog item, never at session start; [GTM_PLAN.md](GTM_PLAN.md) for launch and marketing; a reference doc only when its line in PROJECT.md says so.
 3. Read one section, not the whole doc: list its headings (`grep -n '^#' <doc>`), then read just that range (offset and limit).
 4. Never read `archive/` unless the owner asks or a doc points there.
 
@@ -123,9 +126,9 @@ Rules for every agent. Every agent is Claude in Claude Code (Opus 5.5 lead, Sonn
 
 ## Docs
 
-- Root docs: `PROJECT.md`, `STATUS.md`, `AGENTS.md`, `DEV_PLAN.md`, `BACKLOG.md`, `GTM_PLAN.md`, the pointer `CLAUDE.md`, and reference docs the owner adds (listed in PROJECT.md with when to read them). No other Markdown outside `archive/`.
+- Root docs: `PROJECT.md`, `STATUS.md`, `AGENTS.md`, `ARCHITECTURE.md`, `DEV_PLAN.md`, `BACKLOG.md`, `GTM_PLAN.md`, the pointer `CLAUDE.md`, and reference docs the owner adds (listed in PROJECT.md with when to read them). No other Markdown outside `archive/`.
 - Current state and what's next only. Replace outdated text; never append history (git holds it). Finished release plans move to `archive/docs/release-<R>.md`.
-- Where facts go: decisions, UX and product rules → PROJECT.md; engineering, test policy, releases, the backlog's titles → DEV_PLAN.md; each backlog item's detail → BACKLOG.md (add or close an item in both); launch and marketing → GTM_PLAN.md; open actions → STATUS.md; owner rules and who works on what → AGENTS.md.
+- Where facts go: decisions, UX and product rules → PROJECT.md; stack, data, hosting, credentials' names, test commands → ARCHITECTURE.md; test policy, releases, the backlog's titles → DEV_PLAN.md; each backlog item's detail → BACKLOG.md (add or close an item in both); launch and marketing → GTM_PLAN.md; open actions → STATUS.md; owner rules and who works on what → AGENTS.md.
 - Update the affected doc in the same commit as the change it describes. Code beats docs: when they disagree, fix the doc.
 
 ## Working together
@@ -214,7 +217,7 @@ Open items only; remove once done or obsolete. Updated {DATE}.
 
 **Now:** Project workflow set up ({DATE}); no code and no release yet.
 
-**Next action:** Owner: describe the app (purpose, users, platform) to fill PROJECT.md; Claude proposes stack, hosting and any open policy in DEV_PLAN.md; then plan R1.0.
+**Next action:** Owner: describe the app (purpose, users, platform) to fill PROJECT.md; Claude proposes stack and hosting in ARCHITECTURE.md and any open policy in DEV_PLAN.md; then plan R1.0.
 
 ## Open actions
 
@@ -226,16 +229,16 @@ Open items only; remove once done or obsolete. Updated {DATE}.
 | GTM | Owner | GTM_PLAN.md stays blank until the owner starts it |
 ```
 
-### `DEV_PLAN.md`
+### `ARCHITECTURE.md`
 
 ```markdown
-# {NAME} — development plan
+# {NAME} — architecture
 
-Engineering facts, the test policy, the release process, the current release plan, latest releases and the backlog's titles. Product rules: [PROJECT.md](PROJECT.md). Backlog details: [BACKLOG.md](BACKLOG.md). Updated {DATE}. Finished release plans: `archive/docs/`.
+How the app is built and run: stack, data, repo layout, hosting, credentials' names and test commands. Test policy and releases: [DEV_PLAN.md](DEV_PLAN.md). Product rules: [PROJECT.md](PROJECT.md). Updated {DATE}.
 
-## Architecture
+## Stack
 
-_Open: stack, structure, data, external services._
+_Open: stack, structure, data model, external services, engineering rules._
 
 ## Repo layout
 
@@ -256,6 +259,18 @@ _Open: stack, structure, data, external services._
 - **Deploy:** _Open: a merge into `main` deploys prod (owner's go only); a push to `dev` deploys the test site, if there is one._ Verify prod after each deploy.
 - **Rollback:** _Open._
 - **Credentials:** names only, values in `.env.ops.local`.
+
+## Tests
+
+_Open: how to run each test set, once there are tests. When to run them: [DEV_PLAN.md](DEV_PLAN.md#test-policy)._
+```
+
+### `DEV_PLAN.md`
+
+```markdown
+# {NAME} — development plan
+
+The test policy, the release process, the current release plan, latest releases and the backlog's titles. Stack, hosting and test commands: [ARCHITECTURE.md](ARCHITECTURE.md). Product rules: [PROJECT.md](PROJECT.md). Backlog details: [BACKLOG.md](BACKLOG.md). Updated {DATE}. Finished release plans: `archive/docs/`.
 
 ## Test policy
 
@@ -335,12 +350,21 @@ tmp/
 - Then `git switch -c dev` (or check out the remote's `dev` if it exists) and `git push -u origin dev`; leave the folder on `dev`. `main` stays the GitHub default branch.
 - Commit message: `Set up project workflow docs`, with the commit attribution in force. Never stage `.env*`.
 
-## 5. Report
+## 5. Lean context
+
+Every connector and skill description the session loads costs tokens in every session of the project. Switch off, for this folder only, what the project doesn't need. Both take effect from the next session.
+
+- **Connectors** (only if step 1 asked): add every `claude.ai <Name>` connector the owner didn't pick to `disabledMcpServers` in `~/.claude.json`, the per-project list Claude Code's `/mcp` toggle keeps. It sits in each entry under `projects` whose key is this folder's absolute path with forward slashes (on Windows, match the key case-insensitively; there may be two). Back the file up first, edit it with a JSON parser, keep every other key, write it atomically, then read it back to confirm. If the folder has no entry yet, skip this and give the owner the exact `/mcp` step instead.
+- **Skills:** in `.claude/settings.local.json` (gitignored), set `skillOverrides` to `"off"` for each personal or account skill that has nothing to do with building software (language drills, job searches, daily briefs, media or photo prep, chat personas). Keep coding, testing, review, browser, document and design skills. Plugin skills aren't affected by `skillOverrides`; leave them.
+- The owner switches any of it back with `/mcp` (connectors) or `/skills`.
+
+## 6. Report
 
 The three-line frame from the Reports section of the `AGENTS.md` template above. Then:
 
 - the files created;
 - the environments and test policy recorded (or "decide later");
-- the repo link, the branches and the commit.
+- the repo link, the branches and the commit;
+- the connectors and skills switched off for this folder, and how to switch them back.
 
 Nothing else.

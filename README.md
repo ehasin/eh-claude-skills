@@ -32,10 +32,11 @@ This skill moves persistent project state **out of the chat and into the repo**,
 
 ### What it does
 
-`/init-new-coding-project [name]` does two things and nothing else:
+`/init-new-coding-project [name]` does three things and nothing else:
 
-1. **Asks four questions** in one prompt: the repo (an existing link, or a new private or public one), the owner, the environments (prod, dev, local, or decide later) and the test policy (dev + prod, prod only, no tests, or decide later).
-2. **Writes seven docs and sets up git**, with `main` and `dev` branches and a `.gitignore` that keeps secrets out.
+1. **Asks four questions** in one prompt: the repo (an existing link, or a new private or public one), the owner, the environments (prod, dev, local, or decide later) and the test policy (dev + prod, prod only, no tests, or decide later). If your claude.ai account has connectors, a second prompt asks which ones the project needs.
+2. **Writes eight docs and sets up git**, with `main` and `dev` branches and a `.gitignore` that keeps secrets out.
+3. **Keeps sessions lean**: switches off, for this folder only, the connectors the project doesn't need and personal skills unrelated to building software, so their tool lists and descriptions aren't loaded into every session. `/mcp` and `/skills` switch them back.
 
 | File | Holds |
 |---|---|
@@ -43,11 +44,12 @@ This skill moves persistent project state **out of the chat and into the repo**,
 | `AGENTS.md` | Rules for every agent: a lean session start (STATUS only, the rest on demand), the owner rules, where facts go, how deliveries and releases work, the report frame, and an initiatives table so parallel agents don't collide |
 | `PROJECT.md` | Context, users, UX rules, product rules and approved copy |
 | `STATUS.md` | Open items only: a snapshot, not a log |
-| `DEV_PLAN.md` | Architecture, hosting, test policy, release process, current release, latest releases and the backlog's titles |
+| `ARCHITECTURE.md` | Stack, data, repo layout, hosting, credentials' names and test commands |
+| `DEV_PLAN.md` | Test policy, release process, current release, latest releases and the backlog's titles |
 | `BACKLOG.md` | Each backlog item in detail, so the plan stays short |
 | `GTM_PLAN.md` | Positioning, channels, launch and measurement (blank until you start it) |
 
-A brand-new session can read the current state from these files in seconds. Which chat handles which task stops mattering, because the state was never only in the chat.
+A brand-new session reads only `AGENTS.md` and `STATUS.md`, then just the section of another doc that its task needs, so it starts in seconds on a few kilobytes. Which chat handles which task stops mattering, because the state was never only in the chat.
 
 ### How work flows
 
