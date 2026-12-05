@@ -1,6 +1,6 @@
 ---
 name: init-new-coding-project
-description: Create the owner's six standard workflow docs (CLAUDE, AGENTS, PROJECT, STATUS, DEV_PLAN, GTM_PLAN) in the working folder, with the owner's environment and test policy, and set up its git repo with `main` and `dev` (an existing repo link, or a new private or public repo). Nothing else. Use when the user runs /init-new-coding-project [name].
+description: Create the owner's seven standard workflow docs (CLAUDE, AGENTS, PROJECT, STATUS, DEV_PLAN, BACKLOG, GTM_PLAN) in the working folder, with the owner's environment and test policy, and set up its git repo with `main` and `dev` (an existing repo link, or a new private or public repo). Nothing else. Use when the user runs /init-new-coding-project [name].
 argument-hint: "[project name]"
 ---
 
@@ -8,7 +8,7 @@ argument-hint: "[project name]"
 
 `/init-new-coding-project [name]` does two things, and nothing else:
 
-1. Create the six Markdown files in step 3 from their templates.
+1. Create the seven Markdown files in step 3 from their templates.
 2. Set up the git repo the owner chooses in step 1, with the branches `main` and `dev`.
 
 The command is the owner's go for both; ask nothing beyond the step 1 questions. Do not read, summarise or comment on other files in the folder, fill in content, plan, suggest next steps, or list open questions.
@@ -102,16 +102,16 @@ Rules for every agent. Every agent is Claude in Claude Code (Opus 5.5 lead, Sonn
 
 ## Every session
 
-1. Read [PROJECT.md](PROJECT.md) (context, owner rules, UX, product rules), then [STATUS.md](STATUS.md). Read [DEV_PLAN.md](DEV_PLAN.md) or [GTM_PLAN.md](GTM_PLAN.md) when the task touches them, and a reference doc only when its line in PROJECT.md says so.
+1. Read [PROJECT.md](PROJECT.md) (context, owner rules, UX, product rules), then [STATUS.md](STATUS.md). Read [DEV_PLAN.md](DEV_PLAN.md), [BACKLOG.md](BACKLOG.md) or [GTM_PLAN.md](GTM_PLAN.md) when the task touches them, and a reference doc only when its line in PROJECT.md says so.
 2. The owner decides release scope, product behaviour and production deploys; agents handle all housekeeping (commits, pushes, docs) without asking, per [PROJECT.md](PROJECT.md#owner-rules).
 3. Check [Initiatives](#initiatives) before touching files.
 4. Never read `archive/` unless the owner asks.
 
 ## Docs
 
-- Root docs: `PROJECT.md`, `STATUS.md`, `AGENTS.md`, `DEV_PLAN.md`, `GTM_PLAN.md`, the pointer `CLAUDE.md`, and reference docs the owner adds (listed in PROJECT.md with when to read them). No other Markdown outside `archive/`.
+- Root docs: `PROJECT.md`, `STATUS.md`, `AGENTS.md`, `DEV_PLAN.md`, `BACKLOG.md`, `GTM_PLAN.md`, the pointer `CLAUDE.md`, and reference docs the owner adds (listed in PROJECT.md with when to read them). No other Markdown outside `archive/`.
 - Current state and what's next only. Replace outdated text; never append history (git holds it). Finished release plans move to `archive/docs/release-<R>.md`.
-- Where facts go: decisions, UX and product rules → PROJECT.md; engineering, test policy, releases, backlog → DEV_PLAN.md; launch and marketing → GTM_PLAN.md; open actions → STATUS.md; who works on what → AGENTS.md.
+- Where facts go: decisions, UX and product rules → PROJECT.md; engineering, test policy, releases, the backlog's titles → DEV_PLAN.md; each backlog item's detail → BACKLOG.md (add or close an item in both); launch and marketing → GTM_PLAN.md; open actions → STATUS.md; who works on what → AGENTS.md.
 - Update the affected doc in the same commit as the change it describes. Code beats docs: when they disagree, fix the doc.
 
 ## Working together
@@ -235,7 +235,7 @@ Open items only; remove once done or obsolete. Updated {DATE}.
 ```markdown
 # {NAME} — development plan
 
-Engineering facts, the test policy, the release process, the current release plan, latest releases and backlog. Product rules: [PROJECT.md](PROJECT.md). Updated {DATE}. Finished release plans: `archive/docs/`.
+Engineering facts, the test policy, the release process, the current release plan, latest releases and the backlog's titles. Product rules: [PROJECT.md](PROJECT.md). Backlog details: [BACKLOG.md](BACKLOG.md). Updated {DATE}. Finished release plans: `archive/docs/`.
 
 ## Architecture
 
@@ -288,8 +288,17 @@ None planned.
 
 ## Backlog
 
-| ID | Feature | Scope |
-|---|---|---|
+Titles only, one line each (`- **B1** Title`); details in [BACKLOG.md](BACKLOG.md).
+```
+
+### `BACKLOG.md`
+
+```markdown
+# {NAME} — backlog
+
+Every open backlog item in detail. The one-line list is in [DEV_PLAN.md](DEV_PLAN.md#backlog); keep both in step. Done items leave both. Updated {DATE}.
+
+_None yet. Each item: `### B1 — Title`, then its scope, the owner's decisions and how to verify it._
 ```
 
 ### `GTM_PLAN.md`

@@ -35,7 +35,7 @@ This skill moves persistent project state **out of the chat and into the repo**,
 `/init-new-coding-project [name]` does two things and nothing else:
 
 1. **Asks four questions** in one prompt: the repo (an existing link, or a new private or public one), the owner, the environments (prod, dev, local, or decide later) and the test policy (dev + prod, prod only, no tests, or decide later).
-2. **Writes six docs and sets up git**, with `main` and `dev` branches and a `.gitignore` that keeps secrets out.
+2. **Writes seven docs and sets up git**, with `main` and `dev` branches and a `.gitignore` that keeps secrets out.
 
 | File | Holds |
 |---|---|
@@ -43,7 +43,8 @@ This skill moves persistent project state **out of the chat and into the repo**,
 | `AGENTS.md` | Rules for every agent: session start, where facts go, how deliveries and releases work, the report frame, and an initiatives table so parallel agents don't collide |
 | `PROJECT.md` | Context, users, owner rules, UX rules, product rules and approved copy |
 | `STATUS.md` | Open items only: a snapshot, not a log |
-| `DEV_PLAN.md` | Architecture, hosting, test policy, release process, current release, latest releases and backlog |
+| `DEV_PLAN.md` | Architecture, hosting, test policy, release process, current release, latest releases and the backlog's titles |
+| `BACKLOG.md` | Each backlog item in detail, so the plan stays short |
 | `GTM_PLAN.md` | Positioning, channels, launch and measurement (blank until you start it) |
 
 A brand-new session can read the current state from these files in seconds. Which chat handles which task stops mattering, because the state was never only in the chat.
