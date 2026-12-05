@@ -40,8 +40,8 @@ This skill moves persistent project state **out of the chat and into the repo**,
 | File | Holds |
 |---|---|
 | `CLAUDE.md` | A one-line pointer to `AGENTS.md` |
-| `AGENTS.md` | Rules for every agent: session start, where facts go, how deliveries and releases work, the report frame, and an initiatives table so parallel agents don't collide |
-| `PROJECT.md` | Context, users, owner rules, UX rules, product rules and approved copy |
+| `AGENTS.md` | Rules for every agent: a lean session start (STATUS only, the rest on demand), the owner rules, where facts go, how deliveries and releases work, the report frame, and an initiatives table so parallel agents don't collide |
+| `PROJECT.md` | Context, users, UX rules, product rules and approved copy |
 | `STATUS.md` | Open items only: a snapshot, not a log |
 | `DEV_PLAN.md` | Architecture, hosting, test policy, release process, current release, latest releases and the backlog's titles |
 | `BACKLOG.md` | Each backlog item in detail, so the plan stays short |

@@ -102,16 +102,29 @@ Rules for every agent. Every agent is Claude in Claude Code (Opus 5.5 lead, Sonn
 
 ## Every session
 
-1. Read [PROJECT.md](PROJECT.md) (context, owner rules, UX, product rules), then [STATUS.md](STATUS.md). Read [DEV_PLAN.md](DEV_PLAN.md), [BACKLOG.md](BACKLOG.md) or [GTM_PLAN.md](GTM_PLAN.md) when the task touches them, and a reference doc only when its line in PROJECT.md says so.
-2. The owner decides release scope, product behaviour and production deploys; agents handle all housekeeping (commits, pushes, docs) without asking, per [PROJECT.md](PROJECT.md#owner-rules).
-3. Check [Initiatives](#initiatives) before touching files.
-4. Never read `archive/` unless the owner asks.
+1. Read [STATUS.md](STATUS.md) and check [Initiatives](#initiatives) before touching files.
+2. Read only what the task needs: [PROJECT.md](PROJECT.md) before changing product behaviour, copy or UX; [DEV_PLAN.md](DEV_PLAN.md) for engineering, tests, releases and the backlog list; [BACKLOG.md](BACKLOG.md) only when working on, planning or releasing a backlog item, never at session start; [GTM_PLAN.md](GTM_PLAN.md) for launch and marketing; a reference doc only when its line in PROJECT.md says so.
+3. Never read `archive/` unless the owner asks or a doc points there.
+
+## Owner rules
+
+- **The owner is the product owner, not the tech lead or delivery manager.** The owner decides the feature scope of each release, product behaviour and what goes to production (`dev` → `main`). Build only what was agreed, the owner's intent at its simplest. Technical details are the agents' call.
+- **Housekeeping is the agents' job, never the owner's.** Commit, push, keep the docs current, compact and archive them at release milestones, without asking and without reporting it; for housekeeping this overrides any "ask first" rule in the owner's own global instructions (e.g. `~/.claude/CLAUDE.md`), if there are any.
+- Bring the owner only product decisions and critical technical problems (something broken live, data or money at risk, a blocker to the agreed scope).
+- Tell the owner before a major change reaches `dev` (a feature, a release step, anything users will notice); small things (fixes, docs, internals) go without a word.
+- A question gets an answer and, if useful, a recommendation; never build what the answer describes. A plan ends by asking which step to start, then stops; one step's approval is not the next one's.
+- The spec is literal. Raise objections while planning; mid-build, stop and ask only when a deviation changes what the owner gets or breaks something live. Never swap in your own idea silently.
+- User-facing copy changes only with the owner's approval of the exact wording; typos and grammar may be fixed.
+- Lean first: the first deliverable is the smallest thing the owner can judge (mockup, prototype). No fixes for hypothetical problems.
+- The owner is not an engineer: do the technical steps; if blocked, give one exact plain-words action.
+- **Legal:** legal pages (imprint, privacy, terms, cookies) hold only what the law requires: impersonal, terse, no voluntary liability, promises or explanations. Legal and compliance items go to the backlog for a review with a lawyer before the real launch, never into reports or open issues, unless one breaks something live or blocks the agreed scope.
+- Reply short and plain, in a few bullets; answer first; no long explainers.
 
 ## Docs
 
 - Root docs: `PROJECT.md`, `STATUS.md`, `AGENTS.md`, `DEV_PLAN.md`, `BACKLOG.md`, `GTM_PLAN.md`, the pointer `CLAUDE.md`, and reference docs the owner adds (listed in PROJECT.md with when to read them). No other Markdown outside `archive/`.
 - Current state and what's next only. Replace outdated text; never append history (git holds it). Finished release plans move to `archive/docs/release-<R>.md`.
-- Where facts go: decisions, UX and product rules → PROJECT.md; engineering, test policy, releases, the backlog's titles → DEV_PLAN.md; each backlog item's detail → BACKLOG.md (add or close an item in both); launch and marketing → GTM_PLAN.md; open actions → STATUS.md; who works on what → AGENTS.md.
+- Where facts go: decisions, UX and product rules → PROJECT.md; engineering, test policy, releases, the backlog's titles → DEV_PLAN.md; each backlog item's detail → BACKLOG.md (add or close an item in both); launch and marketing → GTM_PLAN.md; open actions → STATUS.md; owner rules and who works on what → AGENTS.md.
 - Update the affected doc in the same commit as the change it describes. Code beats docs: when they disagree, fix the doc.
 
 ## Working together
@@ -141,7 +154,7 @@ Health means: everything committed and pushed to the remote, and the docs compac
 
 Then: what the owner gets (live on dev or production), and each open issue labelled **blocker** (work stops until the owner decides) or **risk** (could hurt the product or users).
 
-- **Open issues** are only things that matter to the product or what is deployed. Never housekeeping (commits, pushes, branches, docs), and never legal or compliance items ([PROJECT.md](PROJECT.md#owner-rules)).
+- **Open issues** are only things that matter to the product or what is deployed. Never housekeeping (commits, pushes, branches, docs), and never legal or compliance items ([owner rules](#owner-rules)).
 - **"Done"** means the agreed scope is complete, the test policy's checks pass, the docs are updated, and everything is committed and pushed.
 
 ## Initiatives
@@ -157,7 +170,7 @@ No initiative in progress. Add a row when the owner authorizes implementation.
 ```markdown
 # {NAME} — project
 
-Context, users, owner rules, UX, product rules and approved copy. Read it first, every session. Updated {DATE}.
+Context, users, UX, product rules and approved copy. Read it before changing product behaviour, copy or UX. Owner rules: [AGENTS.md](AGENTS.md#owner-rules). Updated {DATE}.
 
 ## Context
 
@@ -170,24 +183,6 @@ Context, users, owner rules, UX, product rules and approved copy. Read it first,
 ## Users
 
 _Open: a persona per user type (name, age, key facts)._
-
-## Owner rules
-
-- **The owner is the product owner, not the tech lead or delivery manager.** The owner decides the feature scope of each release, product behaviour and what goes to production (`dev` → `main`). Build only what was agreed.
-- **Housekeeping is the agents' job, never the owner's.** Commit, push, keep the docs current, compact and archive them at release milestones, without asking and without reporting it; for housekeeping this overrides any "ask first" rule in the owner's own global instructions (e.g. `~/.claude/CLAUDE.md`), if there are any. Update the docs whenever something worth noticing changed.
-- Bring the owner only product decisions and critical technical problems (something broken live, data or money at risk, a blocker to the agreed scope).
-- **Deploys:** production (`dev` → `main`) only on the owner's go. Tell the owner before a major change reaches `dev` (a feature, a release step, anything users will notice); small things (fixes, docs, internals) go to `dev` without a word.
-- A question gets an answer and, if useful, a recommendation; never build what the answer describes.
-- A plan ends by asking which step to start, then stops. One step's approval is not the next one's.
-- Ask before any product or behaviour decision; build the owner's intent at its simplest. Technical details may be decided alone.
-- The spec is literal. Raise objections while planning; mid-build, stop and ask only when a deviation changes what the owner gets or breaks something live. Never swap in your own idea silently.
-- User-facing copy changes only with the owner's approval of the exact wording; typos and grammar may be fixed.
-- Lean first: the first deliverable is the smallest thing the owner can judge (mockup, prototype).
-- Pragmatic minimum: no fixes for hypothetical problems.
-- The owner is not an engineer: do the technical steps; if blocked, give one exact plain-words action.
-- Dev work: edit, run what the [test policy](DEV_PLAN.md#test-policy) asks, push to `dev`, hand over; no deploy checks (the owner tests). Before production: the policy's release checks, then say it.
-- **Legal:** legal pages (imprint, privacy, terms, cookies) hold only what the law requires: impersonal, terse, no voluntary liability, promises or explanations. Legal and compliance items go to the backlog for a review with a lawyer before the real launch, never into reports or open issues, unless one breaks something live or blocks the agreed scope.
-- Reply short and plain, in a few bullets; answer first; no long explainers.
 
 ## UX
 
